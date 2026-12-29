@@ -1,0 +1,33 @@
+# Test 1: does an agent write its first search differently from the person's question?
+
+[sample]
+seed = 20261229
+questions_per_dataset = 100
+
+[sources.miracl_es]
+# Train topics: this project never trains on MIRACL nor evaluates on this split.
+url = "https://huggingface.co/datasets/miracl/miracl/resolve/5be20db9509754dadad47689368639fcec739c00/miracl-v1.0-es/topics/topics.miracl-v1.0-es-train.tsv"
+path = "data/miracl_es_train_topics.tsv"
+
+[sources.mintaka_es]
+# Dev split: train is reserved for training pairs and test for evaluation.
+url = "https://raw.githubusercontent.com/amazon-science/mintaka/main/data/mintaka_dev.json"
+path = "data/mintaka_dev.json"
+# Only answers that can be matched in text, and only questions that are not plain lookups.
+answer_types = ["entity", "date"]
+excluded_complexities = ["generic"]
+
+[agent]
+base_url = "http://127.0.0.1:8099"
+model = "Muse-Glimmer-1.5-30B-INT4-Q4_K"
+temperature = 1.0
+top_p = 0.95
+top_k = 64
+reasoning_effort = "high"
+max_tokens = 4096
+timeout_seconds = 300
+system_prompt = "Eres un asistente que responde preguntas. Tienes una herramienta que busca en la Wikipedia en español. Basa tu respuesta en lo que encuentres con ella."
+
+[rule]
+# Stop if the median overlap reaches this value in both datasets.
+near_copy_overlap = 0.8
