@@ -42,3 +42,16 @@ recorded.
 
 The sample of questions is identical in every run. The searches can change slightly between
 machines or llama.cpp versions, because the agent samples at temperature 1.
+
+## License
+
+The code is released under the [MIT License](./LICENSE). It does not cover the data, which this
+repository downloads but does not redistribute:
+
+| Dataset | License |
+|---|---|
+| [MIRACL](https://huggingface.co/datasets/miracl/miracl) | Apache 2.0 |
+| [Mintaka](https://github.com/amazon-science/mintaka) | CC BY 4.0 |
+| [MessIRve](https://huggingface.co/datasets/spanish-ir/messirve), planned | CC BY-NC 4.0: no commercial use |
+
+Models trained on these datasets may carry their restrictions.
